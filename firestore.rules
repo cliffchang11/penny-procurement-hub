@@ -2,20 +2,19 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // 僅允許已透過 Google 登入、且 Email 在白名單內的本人讀寫自己的知識庫資料
-    function isAllowedUser(userId) {
+    // 僅允許白名單內的 Google 帳號讀寫共用的知識庫（users/penny-hub）
+    function isWhitelistedUser() {
       return request.auth != null
-        && request.auth.uid == userId
         && request.auth.token.email_verified == true
         && request.auth.token.email in [
-          'penny@example.com'
-          // 請將上方替換為 Penny 的真實 Gmail，若有第二個帳號可加在下一行
+          'penny@example.com',
+          'cliff@example.com'
+          // 請將上方兩個替換為 Penny 與您的真實 Gmail
         ];
     }
 
-    match /users/{userId}/{document=**} {
-      allow read, write: if isAllowedUser(userId);
+    match /users/penny-hub/{document=**} {
+      allow read, write: if isWhitelistedUser();
     }
   }
 }
-

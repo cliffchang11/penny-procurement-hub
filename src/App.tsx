@@ -33,6 +33,8 @@ interface AppProps {
   repositoryOverride?: HubRepository;
 }
 
+const SHARED_WORKSPACE_ID = 'penny-hub';
+
 export const App: React.FC<AppProps> = ({ repositoryOverride }) => {
   const [session, setSession] = useState<UserSession | null>(null);
   const [authLoading, setAuthLoading] = useState(isFirebaseConfigured);
@@ -102,7 +104,7 @@ export const App: React.FC<AppProps> = ({ repositoryOverride }) => {
     let active = true;
     setDataLoading(true);
     repository
-      .loadHubData(session.uid)
+      .loadHubData(SHARED_WORKSPACE_ID)
       .then((data) => {
         if (active) setHubData(data);
       })
@@ -164,7 +166,7 @@ export const App: React.FC<AppProps> = ({ repositoryOverride }) => {
 
   const handleSaveArticle = async (article: Article) => {
     if (!session) return;
-    await repository.saveArticle(session.uid, article);
+    await repository.saveArticle(SHARED_WORKSPACE_ID, article);
     setHubData((prev) => {
       const exists = prev.articles.some((a) => a.id === article.id);
       return {
@@ -178,7 +180,7 @@ export const App: React.FC<AppProps> = ({ repositoryOverride }) => {
 
   const handleDeleteArticle = async (id: string) => {
     if (!session) return;
-    await repository.deleteArticle(session.uid, id);
+    await repository.deleteArticle(SHARED_WORKSPACE_ID, id);
     setHubData((prev) => ({
       ...prev,
       articles: prev.articles.filter((a) => a.id !== id),
@@ -187,7 +189,7 @@ export const App: React.FC<AppProps> = ({ repositoryOverride }) => {
 
   const handleSaveGlossaryTerm = async (term: GlossaryTerm) => {
     if (!session) return;
-    await repository.saveGlossaryTerm(session.uid, term);
+    await repository.saveGlossaryTerm(SHARED_WORKSPACE_ID, term);
     setHubData((prev) => {
       const exists = prev.glossary.some((g) => g.id === term.id);
       return {
@@ -201,7 +203,7 @@ export const App: React.FC<AppProps> = ({ repositoryOverride }) => {
 
   const handleDeleteGlossaryTerm = async (id: string) => {
     if (!session) return;
-    await repository.deleteGlossaryTerm(session.uid, id);
+    await repository.deleteGlossaryTerm(SHARED_WORKSPACE_ID, id);
     setHubData((prev) => ({
       ...prev,
       glossary: prev.glossary.filter((g) => g.id !== id),
@@ -210,7 +212,7 @@ export const App: React.FC<AppProps> = ({ repositoryOverride }) => {
 
   const handleSaveStarCase = async (starCase: StarCase) => {
     if (!session) return;
-    await repository.saveStarCase(session.uid, starCase);
+    await repository.saveStarCase(SHARED_WORKSPACE_ID, starCase);
     setHubData((prev) => {
       const exists = prev.starCases.some((s) => s.id === starCase.id);
       return {
@@ -224,7 +226,7 @@ export const App: React.FC<AppProps> = ({ repositoryOverride }) => {
 
   const handleDeleteStarCase = async (id: string) => {
     if (!session) return;
-    await repository.deleteStarCase(session.uid, id);
+    await repository.deleteStarCase(SHARED_WORKSPACE_ID, id);
     setHubData((prev) => ({
       ...prev,
       starCases: prev.starCases.filter((s) => s.id !== id),
