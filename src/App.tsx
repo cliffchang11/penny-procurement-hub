@@ -2,6 +2,7 @@ import { getRedirectResult, onAuthStateChanged, signInWithRedirect, signOut } fr
 import { LogOut, Menu, Search } from 'lucide-react';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArticleSectionView } from './components/ArticleSectionView';
+import { BrandLogo } from './components/BrandLogo';
 import { DashboardView } from './components/DashboardView';
 import { GlobalSearchModal } from './components/GlobalSearchModal';
 import { GlossaryView } from './components/GlossaryView';
@@ -271,6 +272,7 @@ export const App: React.FC<AppProps> = ({ repositoryOverride, forceDemoMode = fa
             >
               <Menu className="w-5 h-5" />
             </button>
+            <BrandLogo size="sm" />
             <div className="min-w-0">
               <h1 className="text-base sm:text-lg font-bold tracking-tight truncate">
                 Penny&apos;s Procurement Hub

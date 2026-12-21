@@ -1,5 +1,6 @@
 import { Lock, LogIn, ShieldAlert, Sparkles } from 'lucide-react';
 import React from 'react';
+import { BrandLogo } from './BrandLogo';
 
 interface LoginGateProps {
   isFirebaseConfigured: boolean;
@@ -19,13 +20,16 @@ export const LoginGate: React.FC<LoginGateProps> = ({
   return (
     <div className="min-h-screen bg-[#F7F6F2] flex flex-col justify-center items-center p-4">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-sm border border-[#E4E2DD] overflow-hidden">
-        <div className="bg-[#1E3A5F] px-6 py-7 text-white">
-          <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-slate-300 mb-2">
-            <Lock className="w-3.5 h-3.5" />
-            <span>Private Knowledge Workspace</span>
+        <div className="bg-[#1E3A5F] px-6 py-7 text-white flex items-center gap-3.5">
+          <BrandLogo size="md" />
+          <div>
+            <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-slate-300 mb-1">
+              <Lock className="w-3 h-3" />
+              <span>Private Knowledge Workspace</span>
+            </div>
+            <h1 className="text-xl font-bold tracking-tight">Penny&apos;s Procurement Hub</h1>
+            <p className="text-xs text-slate-300 mt-0.5">Procurement · Sourcing · Supply Chain</p>
           </div>
-          <h1 className="text-xl font-bold tracking-tight">Penny&apos;s Procurement Hub</h1>
-          <p className="text-sm text-slate-300 mt-1">Procurement · Sourcing · Supply Chain</p>
         </div>
 
         <div className="p-6 space-y-5">
