@@ -1,4 +1,4 @@
-import { onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut } from 'firebase/auth';
+import { getRedirectResult, onAuthStateChanged, signInWithPopup, signOut } from 'firebase/auth';
 import { LogOut, Menu, Search } from 'lucide-react';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArticleSectionView } from './components/ArticleSectionView';
@@ -72,6 +72,10 @@ export const App: React.FC<AppProps> = ({ repositoryOverride, forceDemoMode = fa
     }
 
     const firebaseAuth = auth;
+    getRedirectResult(firebaseAuth).catch((err) => {
+      setAuthError(err instanceof Error ? err.message : '登入驗證失敗，請重試。');
+    });
+
     const unsub = onAuthStateChanged(firebaseAuth, async (user) => {
       if (!user) {
         setSession(null);
@@ -143,11 +147,19 @@ export const App: React.FC<AppProps> = ({ repositoryOverride, forceDemoMode = fa
       }
     } catch (err) {
       const code = (err as { code?: string })?.code;
-      if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
-        await signInWithRedirect(auth, googleProvider);
-        return;
+      if (code === 'auth/popup-blocked') {
+        setAuthError(
+          '瀏覽器已阻擋 Google 登入彈跳視窗，請點擊網址列右側的「封鎖彈出式視窗」圖示並改為「一律允許」，再點一次登入。'
+        );
+      } else if (code === 'auth/unauthorized-domain') {
+        setAuthError(
+          '此網域尚未加入 Firebase 授權網域，請至 Firebase Console > Authentication > Settings > Authorized domains 新增目前網域。'
+        );
+      } else if (code === 'auth/popup-closed-by-user') {
+        setAuthError('登入視窗已關閉，若要進入請再點一次登入。');
+      } else {
+        setAuthError(err instanceof Error ? err.message : '登入失敗，請稍後再試。');
       }
-      setAuthError(err instanceof Error ? err.message : '登入失敗，請稍後再試。');
     } finally {
       setAuthLoading(false);
     }
