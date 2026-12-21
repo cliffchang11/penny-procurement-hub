@@ -1,4 +1,4 @@
-import { getRedirectResult, onAuthStateChanged, signInWithPopup, signOut } from 'firebase/auth';
+import { getRedirectResult, onAuthStateChanged, signInWithRedirect, signOut } from 'firebase/auth';
 import { LogOut, Menu, Search } from 'lucide-react';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArticleSectionView } from './components/ArticleSectionView';
@@ -138,29 +138,16 @@ export const App: React.FC<AppProps> = ({ repositoryOverride, forceDemoMode = fa
     setAuthError(null);
     setAuthLoading(true);
     try {
-      const result = await signInWithPopup(auth, googleProvider);
-      if (!isEmailAllowed(result.user.email)) {
-        await signOut(auth);
-        setAuthError(
-          `帳號 ${result.user.email ?? ''} 不在授權白名單內，無法存取私人知識庫。`
-        );
-      }
+      await signInWithRedirect(auth, googleProvider);
     } catch (err) {
       const code = (err as { code?: string })?.code;
-      if (code === 'auth/popup-blocked') {
-        setAuthError(
-          '瀏覽器已阻擋 Google 登入彈跳視窗，請點擊網址列右側的「封鎖彈出式視窗」圖示並改為「一律允許」，再點一次登入。'
-        );
-      } else if (code === 'auth/unauthorized-domain') {
+      if (code === 'auth/unauthorized-domain') {
         setAuthError(
           '此網域尚未加入 Firebase 授權網域，請至 Firebase Console > Authentication > Settings > Authorized domains 新增目前網域。'
         );
-      } else if (code === 'auth/popup-closed-by-user') {
-        setAuthError('登入視窗已關閉，若要進入請再點一次登入。');
       } else {
         setAuthError(err instanceof Error ? err.message : '登入失敗，請稍後再試。');
       }
-    } finally {
       setAuthLoading(false);
     }
   };
