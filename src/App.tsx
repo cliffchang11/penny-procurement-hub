@@ -1,4 +1,4 @@
-import { onAuthStateChanged, signInWithPopup, signOut } from 'firebase/auth';
+import { onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut } from 'firebase/auth';
 import { LogOut, Menu, Search } from 'lucide-react';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArticleSectionView } from './components/ArticleSectionView';
@@ -31,13 +31,15 @@ import type {
 
 interface AppProps {
   repositoryOverride?: HubRepository;
+  forceDemoMode?: boolean;
 }
 
 const SHARED_WORKSPACE_ID = 'penny-hub';
 
-export const App: React.FC<AppProps> = ({ repositoryOverride }) => {
+export const App: React.FC<AppProps> = ({ repositoryOverride, forceDemoMode = false }) => {
+  const effectiveFirebaseConfigured = isFirebaseConfigured && !forceDemoMode;
   const [session, setSession] = useState<UserSession | null>(null);
-  const [authLoading, setAuthLoading] = useState(isFirebaseConfigured);
+  const [authLoading, setAuthLoading] = useState(effectiveFirebaseConfigured);
   const [authError, setAuthError] = useState<string | null>(null);
 
   const [hubData, setHubData] = useState<HubData>({
@@ -64,7 +66,7 @@ export const App: React.FC<AppProps> = ({ repositoryOverride }) => {
   }, [repositoryOverride, session?.isDemoMode]);
 
   useEffect(() => {
-    if (!isFirebaseConfigured || !auth) {
+    if (!effectiveFirebaseConfigured || !auth) {
       setAuthLoading(false);
       return;
     }
@@ -140,6 +142,11 @@ export const App: React.FC<AppProps> = ({ repositoryOverride }) => {
         );
       }
     } catch (err) {
+      const code = (err as { code?: string })?.code;
+      if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+        await signInWithRedirect(auth, googleProvider);
+        return;
+      }
       setAuthError(err instanceof Error ? err.message : '登入失敗，請稍後再試。');
     } finally {
       setAuthLoading(false);
@@ -236,7 +243,7 @@ export const App: React.FC<AppProps> = ({ repositoryOverride }) => {
   if (!session) {
     return (
       <LoginGate
-        isFirebaseConfigured={isFirebaseConfigured}
+        isFirebaseConfigured={effectiveFirebaseConfigured}
         authError={authError}
         isLoading={authLoading}
         onGoogleLogin={handleGoogleLogin}

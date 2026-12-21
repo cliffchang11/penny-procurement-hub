@@ -13,7 +13,7 @@ describe('Penny Procurement Knowledge Hub - 實質行為級自動化測試', () 
     expect(isEmailAllowed('stranger@gmail.com', allowed)).toBe(false);
     expect(isEmailAllowed('', allowed)).toBe(false);
 
-    render(<App repositoryOverride={new LocalDemoHubRepository()} />);
+    render(<App forceDemoMode repositoryOverride={new LocalDemoHubRepository()} />);
     expect(screen.getByText(/Private Knowledge Workspace/i)).toBeInTheDocument();
     expect(screen.queryByText(/Welcome, Penny/i)).not.toBeInTheDocument();
   });
@@ -21,7 +21,7 @@ describe('Penny Procurement Knowledge Hub - 實質行為級自動化測試', () 
   it('2. 登入與種子資料載入：進入後顯示 12 大導覽、Dashboard 統計與可編輯種子文章', async () => {
     const user = userEvent.setup();
     const repo = new LocalDemoHubRepository();
-    render(<App repositoryOverride={repo} />);
+    render(<App forceDemoMode repositoryOverride={repo} />);
 
     await user.click(screen.getByRole('button', { name: /進入本機體驗模式/ }));
 
@@ -47,7 +47,7 @@ describe('Penny Procurement Knowledge Hub - 實質行為級自動化測試', () 
 
   it('3. 文章 CRUD、收藏、標籤與學習進度連動測試', async () => {
     const user = userEvent.setup();
-    render(<App repositoryOverride={new LocalDemoHubRepository()} />);
+    render(<App forceDemoMode repositoryOverride={new LocalDemoHubRepository()} />);
     await user.click(screen.getByRole('button', { name: /進入本機體驗模式/ }));
     await screen.findByText(/Welcome, Penny/i);
 
@@ -81,7 +81,7 @@ describe('Penny Procurement Knowledge Hub - 實質行為級自動化測試', () 
 
   it('4. 中英文術語庫新增與全站即時搜尋跳轉測試', async () => {
     const user = userEvent.setup();
-    render(<App repositoryOverride={new LocalDemoHubRepository()} />);
+    render(<App forceDemoMode repositoryOverride={new LocalDemoHubRepository()} />);
     await user.click(screen.getByRole('button', { name: /進入本機體驗模式/ }));
     await screen.findByText(/Welcome, Penny/i);
 
@@ -109,7 +109,7 @@ describe('Penny Procurement Knowledge Hub - 實質行為級自動化測試', () 
 
   it('5. STAR 工作成果模組：去識別化提醒、新增案例與履歷 Markdown 一鍵匯出', async () => {
     const user = userEvent.setup();
-    render(<App repositoryOverride={new LocalDemoHubRepository()} />);
+    render(<App forceDemoMode repositoryOverride={new LocalDemoHubRepository()} />);
     await user.click(screen.getByRole('button', { name: /進入本機體驗模式/ }));
     await screen.findByText(/Welcome, Penny/i);
 
@@ -138,7 +138,7 @@ describe('Penny Procurement Knowledge Hub - 實質行為級自動化測試', () 
 
   it('6. Phase 2 / Phase 3 分頁預留區與筆記功能並存測試', async () => {
     const user = userEvent.setup();
-    render(<App repositoryOverride={new LocalDemoHubRepository()} />);
+    render(<App forceDemoMode repositoryOverride={new LocalDemoHubRepository()} />);
     await user.click(screen.getByRole('button', { name: /進入本機體驗模式/ }));
     await screen.findByText(/Welcome, Penny/i);
 
