@@ -6,6 +6,15 @@
     background-color: #F7F6F2;
     color: #1E293B;
   }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Space Grotesk", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
 }
 
 ::-webkit-scrollbar {
