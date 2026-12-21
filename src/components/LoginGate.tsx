@@ -19,7 +19,7 @@ export const LoginGate: React.FC<LoginGateProps> = ({
   return (
     <div className="min-h-screen bg-[#F7F6F2] flex flex-col justify-center items-center p-4">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-sm border border-[#E4E2DD] overflow-hidden">
-        <div className="bg-[#112236] px-6 py-7 text-white">
+        <div className="bg-[#1E3A5F] px-6 py-7 text-white">
           <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-slate-300 mb-2">
             <Lock className="w-3.5 h-3.5" />
             <span>Private Knowledge Workspace</span>
@@ -48,7 +48,7 @@ export const LoginGate: React.FC<LoginGateProps> = ({
               type="button"
               disabled={isLoading}
               onClick={onGoogleLogin}
-              className="w-full flex items-center justify-center gap-2.5 bg-[#112236] hover:bg-[#1C3554] disabled:opacity-60 text-white font-medium py-3 px-4 rounded-xl transition-colors cursor-pointer"
+              className="w-full flex items-center justify-center gap-2.5 bg-[#1E3A5F] hover:bg-[#2A4D7A] disabled:opacity-60 text-white font-medium py-3 px-4 rounded-xl transition-colors cursor-pointer"
             >
               <LogIn className="w-4 h-4" />
               <span>{isLoading ? '驗證中...' : '使用 Google 帳號登入'}</span>
@@ -62,7 +62,7 @@ export const LoginGate: React.FC<LoginGateProps> = ({
                 type="button"
                 disabled={isLoading}
                 onClick={onDemoLogin}
-                className="w-full flex items-center justify-center gap-2 bg-[#112236] hover:bg-[#1C3554] disabled:opacity-60 text-white font-medium py-3 px-4 rounded-xl transition-colors cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 bg-[#1E3A5F] hover:bg-[#2A4D7A] disabled:opacity-60 text-white font-medium py-3 px-4 rounded-xl transition-colors cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>{isLoading ? '載入中...' : '進入本機體驗模式（Penny）'}</span>

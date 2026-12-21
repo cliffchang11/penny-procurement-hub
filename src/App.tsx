@@ -260,7 +260,7 @@ export const App: React.FC<AppProps> = ({ repositoryOverride, forceDemoMode = fa
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F6F2]">
-      <header className="bg-[#112236] text-white sticky top-0 z-30 shadow-xs">
+      <header className="bg-[#1E3A5F] text-white sticky top-0 z-30 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <button
@@ -340,7 +340,7 @@ export const App: React.FC<AppProps> = ({ repositoryOverride, forceDemoMode = fa
                   <div className="text-xs font-semibold tracking-wider text-[#2B5B84] uppercase">
                     10 ｜ Business English
                   </div>
-                  <h2 className="text-xl font-bold text-[#112236] mt-0.5">採購英文與專業術語</h2>
+                  <h2 className="text-xl font-bold text-[#1E3A5F] mt-0.5">採購英文與專業術語</h2>
                 </div>
                 <div className="flex bg-[#F8F7F4] p-1 rounded-xl border border-[#E4E2DD]">
                   <button
@@ -348,8 +348,8 @@ export const App: React.FC<AppProps> = ({ repositoryOverride, forceDemoMode = fa
                     onClick={() => setEnglishTab('glossary')}
                     className={`px-3.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer ${
                       englishTab === 'glossary'
-                        ? 'bg-[#112236] text-white'
-                        : 'text-slate-600 hover:text-[#112236]'
+                        ? 'bg-[#1E3A5F] text-white'
+                        : 'text-slate-600 hover:text-[#1E3A5F]'
                     }`}
                   >
                     中英文專業術語表（{hubData.glossary.length}）
@@ -359,8 +359,8 @@ export const App: React.FC<AppProps> = ({ repositoryOverride, forceDemoMode = fa
                     onClick={() => setEnglishTab('notes')}
                     className={`px-3.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer ${
                       englishTab === 'notes'
-                        ? 'bg-[#112236] text-white'
-                        : 'text-slate-600 hover:text-[#112236]'
+                        ? 'bg-[#1E3A5F] text-white'
+                        : 'text-slate-600 hover:text-[#1E3A5F]'
                     }`}
                   >
                     採購英文筆記／Email
@@ -392,7 +392,7 @@ export const App: React.FC<AppProps> = ({ repositoryOverride, forceDemoMode = fa
                   <div className="text-xs font-semibold tracking-wider text-[#2B5B84] uppercase">
                     11 ｜ Case Studies
                   </div>
-                  <h2 className="text-xl font-bold text-[#112236] mt-0.5">
+                  <h2 className="text-xl font-bold text-[#1E3A5F] mt-0.5">
                     實務案例與 STAR 個人工作成果
                   </h2>
                 </div>
@@ -402,8 +402,8 @@ export const App: React.FC<AppProps> = ({ repositoryOverride, forceDemoMode = fa
                     onClick={() => setCaseTab('star')}
                     className={`px-3.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer ${
                       caseTab === 'star'
-                        ? 'bg-[#112236] text-white'
-                        : 'text-slate-600 hover:text-[#112236]'
+                        ? 'bg-[#1E3A5F] text-white'
+                        : 'text-slate-600 hover:text-[#1E3A5F]'
                     }`}
                   >
                     STAR 成果紀錄（{hubData.starCases.length}）
@@ -413,8 +413,8 @@ export const App: React.FC<AppProps> = ({ repositoryOverride, forceDemoMode = fa
                     onClick={() => setCaseTab('notes')}
                     className={`px-3.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer ${
                       caseTab === 'notes'
-                        ? 'bg-[#112236] text-white'
-                        : 'text-slate-600 hover:text-[#112236]'
+                        ? 'bg-[#1E3A5F] text-white'
+                        : 'text-slate-600 hover:text-[#1E3A5F]'
                     }`}
                   >
                     一般案例筆記

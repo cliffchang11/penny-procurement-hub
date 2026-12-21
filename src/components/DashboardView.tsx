@@ -70,7 +70,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       <div className="bg-white rounded-2xl border border-[#E4E2DD] p-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold text-[#112236]">Welcome, Penny</h2>
+            <h2 className="text-2xl font-bold text-[#1E3A5F]">Welcome, Penny</h2>
             <p className="text-sm text-slate-500 mt-1">
               讓每一次工作經驗，都成為下一份工作的專業資產。
             </p>
@@ -78,15 +78,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div className="flex items-center gap-3 text-xs">
             <div className="px-3 py-2 rounded-xl bg-[#F8F7F4] border border-[#E4E2DD]">
               <span className="text-slate-500">知識文章</span>
-              <span className="ml-1.5 font-bold text-[#112236]">{articles.length}</span>
+              <span className="ml-1.5 font-bold text-[#1E3A5F]">{articles.length}</span>
             </div>
             <div className="px-3 py-2 rounded-xl bg-[#F8F7F4] border border-[#E4E2DD]">
               <span className="text-slate-500">中英術語</span>
-              <span className="ml-1.5 font-bold text-[#112236]">{glossary.length}</span>
+              <span className="ml-1.5 font-bold text-[#1E3A5F]">{glossary.length}</span>
             </div>
             <div className="px-3 py-2 rounded-xl bg-[#F8F7F4] border border-[#E4E2DD]">
               <span className="text-slate-500">STAR 案例</span>
-              <span className="ml-1.5 font-bold text-[#112236]">{starCases.length}</span>
+              <span className="ml-1.5 font-bold text-[#1E3A5F]">{starCases.length}</span>
             </div>
           </div>
         </div>
@@ -102,11 +102,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 className="group text-left p-4 rounded-xl border border-[#E4E2DD] bg-white hover:border-[#2B5B84] hover:bg-[#FAF9F6] transition-all cursor-pointer"
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-lg bg-[#F1F4F8] text-[#112236] group-hover:bg-[#112236] group-hover:text-white transition-colors">
+                  <div className="p-2 rounded-lg bg-[#F1F4F8] text-[#1E3A5F] group-hover:bg-[#1E3A5F] group-hover:text-white transition-colors">
                     <Icon className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="font-semibold text-sm text-[#112236]">{card.title}</div>
+                    <div className="font-semibold text-sm text-[#1E3A5F]">{card.title}</div>
                     <div className="text-xs text-slate-500">{card.subtitle}</div>
                   </div>
                 </div>
@@ -119,7 +119,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="bg-white rounded-2xl border border-[#E4E2DD] p-5 space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="font-bold text-[#112236] text-base">近期學習目標</h3>
+            <h3 className="font-bold text-[#1E3A5F] text-base">近期學習目標</h3>
             <span className="text-xs text-slate-400">依文章複習狀態即時計算</span>
           </div>
 
@@ -159,7 +159,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               </div>
               <div className="h-2.5 bg-slate-100 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-[#112236] rounded-full transition-all duration-300"
+                  className="h-full bg-[#1E3A5F] rounded-full transition-all duration-300"
                   style={{ width: `${overallProg.pct}%` }}
                 />
               </div>
@@ -177,7 +177,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
         <div className="bg-white rounded-2xl border border-[#E4E2DD] p-5 space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="font-bold text-[#112236] text-base flex items-center gap-1.5">
+            <h3 className="font-bold text-[#1E3A5F] text-base flex items-center gap-1.5">
               <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
               <span>收藏精選與待複習</span>
             </h3>

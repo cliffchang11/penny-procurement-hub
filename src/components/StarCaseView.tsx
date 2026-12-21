@@ -126,7 +126,7 @@ export const StarCaseView: React.FC<StarCaseViewProps> = ({
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-bold text-sm text-[#112236]">
+            <h3 className="font-bold text-sm text-[#1E3A5F]">
               STAR 個人工作成果紀錄（去識別化原則）
             </h3>
             <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
@@ -137,7 +137,7 @@ export const StarCaseView: React.FC<StarCaseViewProps> = ({
         <button
           type="button"
           onClick={openNew}
-          className="inline-flex items-center justify-center gap-1.5 bg-[#112236] hover:bg-[#1C3554] text-white text-sm font-medium px-4 py-2.5 rounded-xl cursor-pointer shrink-0"
+          className="inline-flex items-center justify-center gap-1.5 bg-[#1E3A5F] hover:bg-[#2A4D7A] text-white text-sm font-medium px-4 py-2.5 rounded-xl cursor-pointer shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>新增 STAR 成果</span>
@@ -145,7 +145,7 @@ export const StarCaseView: React.FC<StarCaseViewProps> = ({
       </div>
 
       {exportedPreview && (
-        <div className="bg-[#112236] text-slate-100 rounded-2xl p-4 space-y-2">
+        <div className="bg-[#1E3A5F] text-slate-100 rounded-2xl p-4 space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-sky-200">
               履歷用 Markdown 匯出預覽（已嘗試複製到剪貼簿）
@@ -171,7 +171,7 @@ export const StarCaseView: React.FC<StarCaseViewProps> = ({
           className="bg-white rounded-2xl border-2 border-[#2B5B84] p-6 space-y-4"
         >
           <div className="flex items-center justify-between">
-            <h4 className="font-bold text-[#112236]">
+            <h4 className="font-bold text-[#1E3A5F]">
               {editingId ? '編輯 STAR 成果案例' : '新增 STAR 成果案例'}
             </h4>
             <button
@@ -222,7 +222,7 @@ export const StarCaseView: React.FC<StarCaseViewProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-[#112236] mb-1">
+              <label className="block text-xs font-bold text-[#1E3A5F] mb-1">
                 S｜Situation（情境）*
               </label>
               <textarea
@@ -235,7 +235,7 @@ export const StarCaseView: React.FC<StarCaseViewProps> = ({
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-[#112236] mb-1">
+              <label className="block text-xs font-bold text-[#1E3A5F] mb-1">
                 T｜Task（任務目標）*
               </label>
               <textarea
@@ -248,7 +248,7 @@ export const StarCaseView: React.FC<StarCaseViewProps> = ({
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-[#112236] mb-1">
+              <label className="block text-xs font-bold text-[#1E3A5F] mb-1">
                 A｜Action（具體行動）*
               </label>
               <textarea
@@ -261,7 +261,7 @@ export const StarCaseView: React.FC<StarCaseViewProps> = ({
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-[#112236] mb-1">
+              <label className="block text-xs font-bold text-[#1E3A5F] mb-1">
                 R｜Result（量化成果）*
               </label>
               <textarea
@@ -285,7 +285,7 @@ export const StarCaseView: React.FC<StarCaseViewProps> = ({
             </button>
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#112236] text-white text-sm font-medium cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#1E3A5F] text-white text-sm font-medium cursor-pointer"
             >
               <Check className="w-4 h-4" />
               <span>儲存 STAR 案例</span>
@@ -307,16 +307,16 @@ export const StarCaseView: React.FC<StarCaseViewProps> = ({
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-[#F1F4F8] text-[#112236]">
+                  <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-[#F1F4F8] text-[#1E3A5F]">
                     {c.category}
                   </span>
-                  <h3 className="text-base font-bold text-[#112236] mt-1">{c.title}</h3>
+                  <h3 className="text-base font-bold text-[#1E3A5F] mt-1">{c.title}</h3>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     type="button"
                     onClick={() => handleCopyResume(c)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F8F7F4] hover:bg-slate-100 border border-[#E4E2DD] text-xs font-medium text-[#112236] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F8F7F4] hover:bg-slate-100 border border-[#E4E2DD] text-xs font-medium text-[#1E3A5F] cursor-pointer"
                   >
                     {copiedId === c.id ? (
                       <>
@@ -383,10 +383,10 @@ export const StarCaseView: React.FC<StarCaseViewProps> = ({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div className="p-3.5 rounded-xl bg-[#F8F7F4] border border-[#E4E2DD]">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="w-5 h-5 rounded bg-[#112236] text-white text-xs font-bold flex items-center justify-center">
+                    <span className="w-5 h-5 rounded bg-[#1E3A5F] text-white text-xs font-bold flex items-center justify-center">
                       S
                     </span>
-                    <span className="text-xs font-bold text-[#112236]">Situation｜情境</span>
+                    <span className="text-xs font-bold text-[#1E3A5F]">Situation｜情境</span>
                   </div>
                   <p className="text-sm text-slate-700 whitespace-pre-line">{c.situation}</p>
                 </div>
@@ -396,7 +396,7 @@ export const StarCaseView: React.FC<StarCaseViewProps> = ({
                     <span className="w-5 h-5 rounded bg-[#2B5B84] text-white text-xs font-bold flex items-center justify-center">
                       T
                     </span>
-                    <span className="text-xs font-bold text-[#112236]">Task｜任務</span>
+                    <span className="text-xs font-bold text-[#1E3A5F]">Task｜任務</span>
                   </div>
                   <p className="text-sm text-slate-700 whitespace-pre-line">{c.task}</p>
                 </div>
@@ -406,7 +406,7 @@ export const StarCaseView: React.FC<StarCaseViewProps> = ({
                     <span className="w-5 h-5 rounded bg-slate-700 text-white text-xs font-bold flex items-center justify-center">
                       A
                     </span>
-                    <span className="text-xs font-bold text-[#112236]">Action｜行動</span>
+                    <span className="text-xs font-bold text-[#1E3A5F]">Action｜行動</span>
                   </div>
                   <p className="text-sm text-slate-700 whitespace-pre-line">{c.action}</p>
                 </div>

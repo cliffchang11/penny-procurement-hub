@@ -85,7 +85,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="輸入中文、英文縮寫（如 RFQ, NCNR, MLCC）或標籤搜尋全站..."
-            className="flex-1 text-sm text-[#112236] focus:outline-none"
+            className="flex-1 text-sm text-[#1E3A5F] focus:outline-none"
           />
           <button
             type="button"
@@ -123,11 +123,11 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                     >
                       <div className="flex items-center gap-2">
                         {g.acronym && (
-                          <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#112236] text-white">
+                          <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#1E3A5F] text-white">
                             {g.acronym}
                           </span>
                         )}
-                        <span className="text-sm font-semibold text-[#112236]">{g.termZh}</span>
+                        <span className="text-sm font-semibold text-[#1E3A5F]">{g.termZh}</span>
                         <span className="text-xs text-[#2B5B84]">{g.termEn}</span>
                       </div>
                       <div className="text-xs text-slate-600 mt-1 line-clamp-1">{g.definition}</div>
@@ -152,7 +152,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                         className="w-full text-left p-3 rounded-xl bg-[#F8F7F4] hover:bg-slate-100 transition-colors cursor-pointer"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-sm font-semibold text-[#112236]">{a.title}</span>
+                          <span className="text-sm font-semibold text-[#1E3A5F]">{a.title}</span>
                           <span className="text-[11px] text-slate-500 shrink-0">
                             {sec.titleZh}
                           </span>
@@ -177,7 +177,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                       onClick={() => go('case-studies')}
                       className="w-full text-left p-3 rounded-xl bg-[#F8F7F4] hover:bg-slate-100 transition-colors cursor-pointer"
                     >
-                      <div className="text-sm font-semibold text-[#112236]">{s.title}</div>
+                      <div className="text-sm font-semibold text-[#1E3A5F]">{s.title}</div>
                       <div className="text-xs text-emerald-700 mt-1 line-clamp-1">
                         成果：{s.result}
                       </div>

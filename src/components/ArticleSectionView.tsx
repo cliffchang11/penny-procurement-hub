@@ -138,13 +138,13 @@ export const ArticleSectionView: React.FC<ArticleSectionViewProps> = ({
             <div className="text-xs font-semibold tracking-wider text-[#2B5B84] uppercase">
               {section.number} ｜ {section.titleEn}
             </div>
-            <h2 className="text-xl font-bold text-[#112236] mt-0.5">{section.titleZh}</h2>
+            <h2 className="text-xl font-bold text-[#1E3A5F] mt-0.5">{section.titleZh}</h2>
             <p className="text-sm text-slate-500 mt-1">{section.shortDesc}</p>
           </div>
           <button
             type="button"
             onClick={openNewEditor}
-            className="inline-flex items-center justify-center gap-1.5 bg-[#112236] hover:bg-[#1C3554] text-white text-sm font-medium px-4 py-2.5 rounded-xl transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 bg-[#1E3A5F] hover:bg-[#2A4D7A] text-white text-sm font-medium px-4 py-2.5 rounded-xl transition-colors cursor-pointer shrink-0"
           >
             <Plus className="w-4 h-4" />
             <span>新增筆記文章</span>
@@ -156,7 +156,7 @@ export const ArticleSectionView: React.FC<ArticleSectionViewProps> = ({
             <div className="flex items-start gap-2.5">
               <Sparkles className="w-4 h-4 text-[#2B5B84] mt-0.5 shrink-0" />
               <div>
-                <div className="text-xs font-semibold text-[#112236]">
+                <div className="text-xs font-semibold text-[#1E3A5F]">
                   Phase {section.phase} 互動工具預留區（Coming Soon）
                 </div>
                 <div className="text-xs text-slate-600 mt-0.5">
@@ -174,7 +174,7 @@ export const ArticleSectionView: React.FC<ArticleSectionViewProps> = ({
               onClick={() => setSelectedSubTopic('全部')}
               className={`text-xs px-3 py-1.5 rounded-lg border transition-colors cursor-pointer ${
                 selectedSubTopic === '全部'
-                  ? 'bg-[#112236] text-white border-[#112236]'
+                  ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]'
                   : 'bg-[#F8F7F4] text-slate-600 border-[#E4E2DD] hover:bg-slate-100'
               }`}
             >
@@ -187,7 +187,7 @@ export const ArticleSectionView: React.FC<ArticleSectionViewProps> = ({
                 onClick={() => setSelectedSubTopic(topic)}
                 className={`text-xs px-3 py-1.5 rounded-lg border transition-colors cursor-pointer ${
                   selectedSubTopic === topic
-                    ? 'bg-[#112236] text-white border-[#112236]'
+                    ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]'
                     : 'bg-[#F8F7F4] text-slate-600 border-[#E4E2DD] hover:bg-slate-100'
                 }`}
               >
@@ -243,7 +243,7 @@ export const ArticleSectionView: React.FC<ArticleSectionViewProps> = ({
           className="bg-white rounded-2xl border-2 border-[#2B5B84] p-6 space-y-4 shadow-sm"
         >
           <div className="flex items-center justify-between">
-            <h3 className="font-bold text-[#112236]">
+            <h3 className="font-bold text-[#1E3A5F]">
               {editingId ? '編輯知識文章' : '新增知識文章'}
             </h3>
             <button
@@ -333,7 +333,7 @@ export const ArticleSectionView: React.FC<ArticleSectionViewProps> = ({
             </button>
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#112236] hover:bg-[#1C3554] text-white text-sm font-medium cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#1E3A5F] hover:bg-[#2A4D7A] text-white text-sm font-medium cursor-pointer"
             >
               <Check className="w-4 h-4" />
               <span>儲存文章</span>
@@ -356,7 +356,7 @@ export const ArticleSectionView: React.FC<ArticleSectionViewProps> = ({
               <div className="flex items-start justify-between gap-3">
                 <div className="space-y-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-[#F1F4F8] text-[#112236]">
+                    <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-[#F1F4F8] text-[#1E3A5F]">
                       {article.subTopic}
                     </span>
                     <select
@@ -374,7 +374,7 @@ export const ArticleSectionView: React.FC<ArticleSectionViewProps> = ({
                       <option value="mastered">已精熟</option>
                     </select>
                   </div>
-                  <h3 className="text-base font-bold text-[#112236]">{article.title}</h3>
+                  <h3 className="text-base font-bold text-[#1E3A5F]">{article.title}</h3>
                 </div>
 
                 <div className="flex items-center gap-1 shrink-0">

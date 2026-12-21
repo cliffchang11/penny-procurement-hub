@@ -74,7 +74,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         }`}
       >
         <div className="flex items-center justify-between px-4 py-3 border-b border-[#E4E2DD] lg:hidden">
-          <span className="font-semibold text-sm text-[#112236]">知識庫導覽</span>
+          <span className="font-semibold text-sm text-[#1E3A5F]">知識庫導覽</span>
           <button
             type="button"
             onClick={onCloseMobile}
@@ -120,7 +120,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 onClick={() => handleSelect(section.id)}
                 className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm transition-colors cursor-pointer ${
                   isActive
-                    ? 'bg-[#112236] text-white font-medium shadow-xs'
+                    ? 'bg-[#1E3A5F] text-white font-medium shadow-xs'
                     : 'text-slate-700 hover:bg-[#F8F7F4]'
                 }`}
               >
