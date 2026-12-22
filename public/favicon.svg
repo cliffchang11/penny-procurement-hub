@@ -1,15 +1,9 @@
 <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="hubFavGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stopColor="#356C9E" />
-      <stop offset="100%" stopColor="#1E3A5F" />
-    </linearGradient>
-  </defs>
-  <rect width="40" height="40" rx="11" fill="url(#hubFavGrad)" />
+  <rect width="40" height="40" rx="11" fill="#2B6CB0" />
   <path
     d="M14 29V11.5H21.2C24.7 11.5 27.2 13.7 27.2 17C27.2 20.3 24.7 22.5 21.2 22.5H14"
     stroke="#FFFFFF"
-    strokeWidth="3.2"
+    strokeWidth="3.5"
     strokeLinecap="round"
     strokeLinejoin="round"
   />
