@@ -14,14 +14,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ size = 'md' }) => {
       className={`${dim} shrink-0`}
       aria-hidden="true"
     >
-      <defs>
-        <linearGradient id="hubLogoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#356C9E" />
-          <stop offset="100%" stopColor="#1E3A5F" />
-        </linearGradient>
-      </defs>
-      <rect width="40" height="40" rx="11" fill="url(#hubLogoGrad)" />
-      <rect x="1" y="1" width="38" height="38" rx="10" stroke="#FFFFFF" strokeOpacity="0.18" />
+      <rect width="40" height="40" rx="11" fill="#2A4D7A" />
+      <rect x="1" y="1" width="38" height="38" rx="10" stroke="#FFFFFF" strokeOpacity="0.22" />
 
       {/* 俐落圓潤的 P 字首，象徵 Penny & Procurement */}
       <path
@@ -32,7 +26,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ size = 'md' }) => {
         strokeLinejoin="round"
       />
 
-      {/* 右上角星芒亮點，象徵專業知識沉澱與職涯亮點 */}
+      {/* 右上角星芒亮點 */}
       <path
         d="M30 8.5L30.8 10.7L33 11.5L30.8 12.3L30 14.5L29.2 12.3L27 11.5L29.2 10.7L30 8.5Z"
         fill="#FDE68A"
