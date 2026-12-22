@@ -14,22 +14,28 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ size = 'md' }) => {
       className={`${dim} shrink-0`}
       aria-hidden="true"
     >
-      <rect width="40" height="40" rx="10" fill="#2B5B84" />
-      <rect x="1.5" y="1.5" width="37" height="37" rx="8.5" stroke="#7DD3FC" strokeOpacity="0.28" />
-      {/* 採購連結與 P 字首融合幾何標誌 */}
+      <defs>
+        <linearGradient id="hubLogoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#356C9E" />
+          <stop offset="100%" stopColor="#1E3A5F" />
+        </linearGradient>
+      </defs>
+      <rect width="40" height="40" rx="11" fill="url(#hubLogoGrad)" />
+      <rect x="1" y="1" width="38" height="38" rx="10" stroke="#FFFFFF" strokeOpacity="0.18" />
+
+      {/* 俐落圓潤的 P 字首，象徵 Penny & Procurement */}
       <path
-        d="M13 29V11H21.5C25.09 11 27.5 13.15 27.5 16.5C27.5 19.85 25.09 22 21.5 22H16.5"
+        d="M14 29V11.5H21.2C24.7 11.5 27.2 13.7 27.2 17C27.2 20.3 24.7 22.5 21.2 22.5H14"
         stroke="#FFFFFF"
-        strokeWidth="2.8"
+        strokeWidth="3.2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="27" cy="27" r="3" fill="#F8F7F4" />
+
+      {/* 右上角星芒亮點，象徵專業知識沉澱與職涯亮點 */}
       <path
-        d="M18.5 22L24.5 25.8"
-        stroke="#93C5FD"
-        strokeWidth="2.2"
-        strokeLinecap="round"
+        d="M30 8.5L30.8 10.7L33 11.5L30.8 12.3L30 14.5L29.2 12.3L27 11.5L29.2 10.7L30 8.5Z"
+        fill="#FDE68A"
       />
     </svg>
   );
